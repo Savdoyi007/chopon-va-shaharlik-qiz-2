@@ -1,6 +1,7 @@
 const dramas = [
   { id: 9, title: "Cho‘pon va shaharlik qiz 2", category: "O‘zbek kinolar", rating: 9.1, year: 2026, episodes: 2, image: "https://i.ytimg.com/vi/hAkL9oPCKQY/hqdefault.jpg", youtubeId: "hAkL9oPCKQY" },
-  { id: 10, title: "ROOZE - TOP 5 Remix Music 2025 (Deep House) Vol.3", category: "Muzika", image: "https://i.ytimg.com/vi/jTWtPDXwNJ0/hqdefault.jpg", youtubeId: "jTWtPDXwNJ0" }
+  { id: 10, title: "ROOZE - TOP 5 Remix Music 2025 (Deep House) Vol.3", category: "Muzika", image: "https://i.ytimg.com/vi/jTWtPDXwNJ0/hqdefault.jpg", youtubeId: "jTWtPDXwNJ0" },
+  { id: 11, title: "asl wayne- top 5 music #aslwayne @ASLWAYNE #music", category: "Muzika", image: "https://i.ytimg.com/vi/MllUu7qmyNw/hqdefault.jpg", youtubeId: "MllUu7qmyNw" }
 ];
 
 const categories = ["Hammasi", "O‘zbek kinolar", "Muzika"];
