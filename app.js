@@ -1,8 +1,9 @@
 const dramas = [
-  { id: 9, title: "Cho‘pon va shaharlik qiz 2", category: "O‘zbek kinolar", rating: 9.1, year: 2026, episodes: 2, image: "https://i.ytimg.com/vi/hAkL9oPCKQY/hqdefault.jpg", youtubeId: "hAkL9oPCKQY" }
+  { id: 9, title: "Cho‘pon va shaharlik qiz 2", category: "O‘zbek kinolar", rating: 9.1, year: 2026, episodes: 2, image: "https://i.ytimg.com/vi/hAkL9oPCKQY/hqdefault.jpg", youtubeId: "hAkL9oPCKQY" },
+  { id: 10, title: "ROOZE - TOP 5 Remix Music 2025 (Deep House) Vol.3", category: "Muzika", image: "https://i.ytimg.com/vi/jTWtPDXwNJ0/hqdefault.jpg", youtubeId: "jTWtPDXwNJ0" }
 ];
 
-const categories = ["Hammasi", "O‘zbek kinolar"];
+const categories = ["Hammasi", "O‘zbek kinolar", "Muzika"];
 let selectedCategory = "Hammasi";
 let favorites = new Set(JSON.parse(localStorage.getItem("dorama-favorites") || "[]"));
 
@@ -38,13 +39,13 @@ function renderDramas(list = dramas) {
     <article class="drama-card" data-id="${drama.id}">
       <div class="poster-wrap">
         <img src="${drama.image}" alt="${drama.title}" loading="lazy" />
-        <span class="card-badge">★ ${drama.rating}</span>
-        <button class="card-play" aria-label="${drama.title}ni tomosha qilish">
+        <span class="card-badge">${drama.category === "Muzika" ? "♫ MUSIKA" : `★ ${drama.rating}`}</span>
+        <button class="card-play" aria-label="${drama.title}${drama.category === "Muzika" ? "ni tinglash" : "ni tomosha qilish"}">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
         </button>
       </div>
       <h3>${drama.title}</h3>
-      <p>${drama.category} • ${drama.year}</p>
+      <p>${drama.category}${drama.year ? ` • ${drama.year}` : ""}</p>
     </article>
   `).join("");
 }
@@ -71,7 +72,9 @@ function showFavorites() {
 
 function openPlayer(drama) {
   document.querySelector("#playerTitle").textContent = drama.title;
-  document.querySelector("#playerMeta").textContent = `${drama.year} • ${drama.category} • ${drama.episodes} qism`;
+  document.querySelector("#playerMeta").textContent = drama.category === "Muzika"
+    ? "Muzika • YouTube"
+    : `${drama.year} • ${drama.category} • ${drama.episodes} qism`;
   if (drama.youtubeId) {
     video.src = `https://www.youtube.com/embed/${drama.youtubeId}?autoplay=1&rel=0`;
   } else {
