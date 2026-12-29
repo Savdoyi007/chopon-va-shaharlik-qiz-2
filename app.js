@@ -1,7 +1,8 @@
 const dramas = [
   { id: 9, title: "Cho‘pon va shaharlik qiz 2", category: "O‘zbek kinolar", rating: 9.1, year: 2026, episodes: 2, image: "https://i.ytimg.com/vi/hAkL9oPCKQY/hqdefault.jpg", youtubeId: "hAkL9oPCKQY" },
   { id: 10, title: "ROOZE - TOP 5 Remix Music 2025 (Deep House) Vol.3", category: "Muzika", image: "https://i.ytimg.com/vi/jTWtPDXwNJ0/hqdefault.jpg", youtubeId: "jTWtPDXwNJ0" },
-  { id: 11, title: "asl wayne- top 5 music #aslwayne @ASLWAYNE #music", category: "Muzika", image: "https://i.ytimg.com/vi/MllUu7qmyNw/hqdefault.jpg", youtubeId: "MllUu7qmyNw" }
+  { id: 11, title: "asl wayne- top 5 music #aslwayne @ASLWAYNE #music", category: "Muzika", image: "https://i.ytimg.com/vi/MllUu7qmyNw/hqdefault.jpg", youtubeId: "MllUu7qmyNw" },
+  { id: 12, title: "Naemshiklar komediya (o‘zbek tilida)", category: "O‘zbek kinolar", image: "https://i.ytimg.com/vi/My-KNLNUlu4/hqdefault.jpg", youtubeId: "My-KNLNUlu4" }
 ];
 
 const categories = ["Hammasi", "O‘zbek kinolar", "Muzika"];
@@ -40,7 +41,7 @@ function renderDramas(list = dramas) {
     <article class="drama-card" data-id="${drama.id}">
       <div class="poster-wrap">
         <img src="${drama.image}" alt="${drama.title}" loading="lazy" />
-        <span class="card-badge">${drama.category === "Muzika" ? "♫ MUSIKA" : `★ ${drama.rating}`}</span>
+        <span class="card-badge">${drama.category === "Muzika" ? "♫ MUSIKA" : drama.rating ? `★ ${drama.rating}` : "O‘ZBEK KINO"}</span>
         <button class="card-play" aria-label="${drama.title}${drama.category === "Muzika" ? "ni tinglash" : "ni tomosha qilish"}">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
         </button>
@@ -75,7 +76,7 @@ function openPlayer(drama) {
   document.querySelector("#playerTitle").textContent = drama.title;
   document.querySelector("#playerMeta").textContent = drama.category === "Muzika"
     ? "Muzika • YouTube"
-    : `${drama.year} • ${drama.category} • ${drama.episodes} qism`;
+    : [drama.year, drama.category, drama.episodes ? `${drama.episodes} qism` : ""].filter(Boolean).join(" • ");
   if (drama.youtubeId) {
     video.src = `https://www.youtube.com/embed/${drama.youtubeId}?autoplay=1&rel=0`;
   } else {

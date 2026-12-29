@@ -1,5 +1,5 @@
-const CACHE = "dorama-v6";
-const ASSETS = ["./", "./index.html", "./styles.css", "./app.js?v=6", "./manifest.json", "./icon.svg"];
+const CACHE = "dorama-v7";
+const ASSETS = ["./", "./index.html", "./styles.css", "./app.js?v=7", "./manifest.json", "./icon.svg"];
 
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(ASSETS)));
