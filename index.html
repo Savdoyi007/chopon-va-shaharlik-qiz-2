@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#111827" />
+  <title>Dorama — dramas to watch</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="preconnect" href="https://images.unsplash.com" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <button class="brand" aria-label="Bosh sahifa" data-action="home">
+        <span class="brand-mark">D</span>
+        <span>Dorama</span>
+      </button>
+      <button class="icon-button" id="searchToggle" aria-label="Qidirish" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.8 18.2a7.4 7.4 0 1 1 5.23-2.17l4.07 4.07-1.42 1.42-4.07-4.07a7.35 7.35 0 0 1-3.81 1.75Zm0-2a5.4 5.4 0 1 0 0-10.8 5.4 5.4 0 0 0 0 10.8Z"/></svg>
+      </button>
+    </header>
+
+    <main>
+      <section class="search-panel" id="searchPanel" hidden>
+        <label for="searchInput">Drama nomi bo‘yicha qidirish</label>
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.8 18.2a7.4 7.4 0 1 1 5.23-2.17l4.07 4.07-1.42 1.42-4.07-4.07a7.35 7.35 0 0 1-3.81 1.75Zm0-2a5.4 5.4 0 1 0 0-10.8 5.4 5.4 0 0 0 0 10.8Z"/></svg>
+          <input id="searchInput" type="search" placeholder="Masalan, Love in..." autocomplete="off" />
+        </div>
+      </section>
+
+      <section class="hero" id="hero">
+        <img id="heroImage" alt="" />
+        <div class="hero-shade"></div>
+        <div class="hero-content">
+          <span class="eyebrow">HAFTANING TANLOVI</span>
+          <h1 id="heroTitle"></h1>
+          <p id="heroMeta"></p>
+          <div class="hero-actions">
+            <button class="primary-button" id="heroWatch">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+              Tomosha qilish
+            </button>
+            <button class="circle-button" id="heroFavorite" aria-label="Sevimlilarga qo‘shish">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09A6 6 0 0 1 16.5 3C19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35Z"/></svg>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <nav class="categories" id="categories" aria-label="Kategoriyalar"></nav>
+
+      <section class="catalog-section">
+        <div class="section-heading">
+          <h2 id="catalogTitle">O‘zbek kino</h2>
+        </div>
+        <div class="drama-grid" id="dramaGrid"></div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Asosiy navigatsiya">
+      <button class="nav-item active" data-view="home">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5V21h-6v-6H9v6H3V11.5Z"/></svg>
+        <span>Bosh sahifa</span>
+      </button>
+    </nav>
+  </div>
+
+  <dialog id="playerDialog" class="player-dialog">
+    <button class="player-close" id="playerClose" aria-label="Yopish">×</button>
+    <div class="player">
+      <iframe
+        id="video"
+        title="Video pleer"
+        src=""
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        allowfullscreen
+      ></iframe>
+    </div>
+    <div class="player-info">
+      <h2 id="playerTitle"></h2>
+      <p id="playerMeta"></p>
+    </div>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
