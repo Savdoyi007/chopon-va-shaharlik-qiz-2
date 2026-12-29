@@ -1,8 +1,8 @@
 const dramas = [
-  { id: 9, title: "Cho‘pon va shaharlik qiz 2", category: "O‘zbek kino", rating: 9.1, year: 2026, episodes: 2, image: "https://i.ytimg.com/vi/hAkL9oPCKQY/hqdefault.jpg", youtubeId: "hAkL9oPCKQY" }
+  { id: 9, title: "Cho‘pon va shaharlik qiz 2", category: "O‘zbek kinolar", rating: 9.1, year: 2026, episodes: 2, image: "https://i.ytimg.com/vi/hAkL9oPCKQY/hqdefault.jpg", youtubeId: "hAkL9oPCKQY" }
 ];
 
-const categories = ["Hammasi"];
+const categories = ["Hammasi", "O‘zbek kinolar"];
 let selectedCategory = "Hammasi";
 let favorites = new Set(JSON.parse(localStorage.getItem("dorama-favorites") || "[]"));
 
@@ -147,7 +147,7 @@ document.querySelector("[data-action='home']").addEventListener("click", () => {
 setHero(dramas[0]);
 renderCategories();
 renderDramas();
-document.querySelector("#catalogTitle").textContent = "O‘zbek kino";
+document.querySelector("#catalogTitle").textContent = "Mashhur dramalar";
 
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
